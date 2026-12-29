@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090812"><meta name="description" content="HOD AI — מרחב בינה מלאכותית אישי">
+<title>HOD AI — בינה מלאכותית</title>
+<style>
+:root{color-scheme:dark;--bg:#090812;--panel:#121020;--panel2:#19152b;--line:#29233e;--text:#f5f1ff;--muted:#aaa2bd;--purple:#9b6cff;--pink:#d16bff;--good:#55d6a1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -15%,#34205d 0,transparent 42%),var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;min-height:100vh}button,input,textarea{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}.sidebar{border-left:1px solid var(--line);background:#0d0b17eF;padding:22px 16px;display:flex;flex-direction:column;gap:22px}.brand{display:flex;align-items:center;gap:11px;font-size:22px;font-weight:800;letter-spacing:.5px}.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,var(--purple),var(--pink));display:grid;place-items:center;font-weight:900;color:white;box-shadow:0 5px 25px #9b6cff55}.tag{color:var(--muted);font-size:12px;margin-top:3px}.nav{display:grid;gap:8px}.nav button,.secondary{border:1px solid transparent;background:transparent;color:var(--muted);padding:12px;border-radius:12px;text-align:right}.nav button.active,.nav button:hover{background:var(--panel2);border-color:var(--line);color:white}.side-bottom{margin-top:auto;color:var(--muted);font-size:12px;line-height:1.7}.main{min-width:0;display:flex;flex-direction:column}.topbar{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px}.topbar small{color:var(--muted)}.pill{border:1px solid #443461;border-radius:99px;padding:7px 11px;color:#d7c5ff;font-size:12px}.content{width:min(100%,1050px);margin:0 auto;padding:32px 28px;flex:1}.welcome{text-align:center;margin:7vh auto 35px}.orb{width:76px;height:76px;border-radius:25px;margin:auto auto 20px;background:linear-gradient(135deg,#7d4ee8,#d16bff);display:grid;place-items:center;font-size:32px;box-shadow:0 12px 55px #9b6cff55}.welcome h1{font-size:clamp(28px,5vw,44px);margin:0 0 12px}.gradient{background:linear-gradient(90deg,#b89aff,#ed9cff);background-clip:text;color:transparent}.welcome p,.muted{color:var(--muted)}.suggestions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:680px;margin:26px auto}.suggestion,.card{background:#141122;border:1px solid var(--line);border-radius:16px;padding:16px;color:var(--text)}.suggestion{text-align:right}.suggestion:hover{border-color:var(--purple);background:#1b1630}.chat{max-width:780px;margin:0 auto}.messages{display:grid;gap:16px;margin:25px 0}.message{padding:15px 17px;border-radius:16px;line-height:1.65;max-width:85%;white-space:pre-wrap}.user{background:#30204d;border:1px solid #5c3e87;margin-right:auto}.assistant{background:var(--panel);border:1px solid var(--line);margin-left:auto}.composer{position:sticky;bottom:14px;background:#171326;border:1px solid #44365f;border-radius:18px;padding:10px;box-shadow:0 12px 40px #0008}.composer textarea{width:100%;resize:vertical;min-height:58px;max-height:180px;background:transparent;border:0;outline:0;color:white;padding:8px}.compose-row{display:flex;align-items:center;justify-content:space-between;gap:8px}.tools{display:flex;gap:7px}.iconbtn,.send,.primary{border:0;border-radius:11px;padding:10px 14px;background:#29213d;color:white}.send,.primary{background:linear-gradient(100deg,#8155e8,#b65ce4);font-weight:700}.send:hover,.primary:hover{filter:brightness(1.12)}.view{display:none}.view.active{display:block}.page-title{font-size:28px;margin:8px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}.card h3{margin:0 0 8px}.card p{color:var(--muted);line-height:1.6;margin:0}.admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}.setting{display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--panel);border:1px solid var(--line);padding:15px;border-radius:13px}.setting small{display:block;color:var(--muted);margin-top:4px}.switch{appearance:none;width:43px;height:25px;border-radius:30px;background:#484253;position:relative;flex:none;transition:.2s}.switch:before{content:"";position:absolute;width:19px;height:19px;border-radius:50%;background:white;top:3px;right:3px;transition:.2s}.switch:checked{background:#895ce4}.switch:checked:before{right:21px}.field{width:100%;background:#0c0a14;border:1px solid var(--line);border-radius:10px;padding:11px;color:white;margin:8px 0 14px}.notice{border:1px solid #55416f;background:#1a1428;color:#d9caff;border-radius:13px;padding:13px;line-height:1.6;margin:18px 0}.footer{border-top:1px solid var(--line);padding:16px 28px;text-align:center;color:#746c85;font-size:12px}.mobile-menu{display:none}
+@media(max-width:760px){.app{grid-template-columns:1fr}.sidebar{position:fixed;z-index:5;inset:0 auto 0 0;width:260px;transform:translateX(-105%);transition:.2s;box-shadow:0 0 0 100vmax #0008}.sidebar.open{transform:translateX(0)}.mobile-menu{display:inline-block}.topbar{padding:0 16px}.content{padding:22px 15px}.grid,.admin-grid{grid-template-columns:1fr}.suggestions{grid-template-columns:1fr}.welcome{margin-top:5vh}.message{max-width:94%}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><div class="logo">H</div><div>HOD AI<div class="tag">הבינה שלך. בדרך שלך.</div></div></div>
+ <nav class="nav" aria-label="ניווט ראשי">
+  <button class="active" data-view="chat">✦ צ'אט חדש</button>
+  <button data-view="history">◷ היסטוריית שיחות</button>
+  <button data-view="settings">⚙ הגדרות</button>
+  <button data-view="admin">▦ פאנל ניהול</button>
+ </nav>
+ <div class="side-bottom">HOD AI · גרסת אבטיפוס<br>היסטוריית הצ'אט בדמו זה נשמרת בזיכרון הדפדפן בלבד.</div>
+</aside>
+<main class="main">
+ <header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="iconbtn mobile-menu" id="menuBtn" aria-label="פתח תפריט">☰</button><strong id="topTitle">צ'אט חדש</strong></div><span class="pill">● סביבת הדגמה</span></header>
+ <div class="content">
+  <section class="view active" id="chat">
+   <div class="welcome" id="welcome"><div class="orb">✦</div><h1>שלום, ברוכים הבאים ל־<span class="gradient">HOD AI</span></h1><p>במה נוכל לעזור לך היום?</p>
+    <div class="suggestions"><button class="suggestion" data-prompt="תן לי רעיון לפרויקט יצירתי">💡 רעיון לפרויקט יצירתי</button><button class="suggestion" data-prompt="עזור לי ללמוד נושא חדש">📚 ללמוד משהו חדש</button><button class="suggestion" data-prompt="עזור לי לכתוב הודעה ברורה">✍️ כתיבה וניסוח</button><button class="suggestion" data-prompt="תכנן לי משימה בשלבים">🧭 תכנון משימה</button></div>
+   </div>
+   <div class="chat"><div class="messages" id="messages" aria-live="polite"></div>
+    <form class="composer" id="chatForm"><textarea id="prompt" placeholder="כתבו הודעה ל־HOD AI..." aria-label="הודעה"></textarea><div class="compose-row"><div class="tools"><button type="button" class="iconbtn" id="attachBtn" title="העלאת קובץ (בתכנון)">＋</button><input type="file" id="fileInput" hidden><span id="fileLabel" class="muted" style="font-size:12px"></span></div><button class="send" type="submit">שליחה ↑</button></div></form>
+   </div>
+  </section>
+  <section class="view" id="history"><h1 class="page-title">היסטוריית שיחות</h1><p class="muted">בשחרור הנוכחי השיחות נשמרות רק עד לרענון העמוד.</p><div id="historyList" class="grid"></div></section>
+  <section class="view" id="settings"><h1 class="page-title">הגדרות</h1><p class="muted">הגדרות ממשק והעדפות פרטיות.</p><div class="grid">
+   <div class="card"><h3>שפה</h3><select class="field" id="language"><option value="he">עברית</option><option value="en">English (בקרוב)</option></select></div>
+   <div class="card"><h3>זיכרון אישי</h3><p>בגרסה זו לא מופעל זיכרון אישי קבוע.</p><label class="setting" style="margin-top:12px"><span>אפשר זיכרון (עתידי)</span><input class="switch" type="checkbox" disabled></label></div>
+   <div class="card"><h3>פרטיות</h3><p>אין חיבור לשרת ואין שליחת הודעות לשירות חיצוני באבטיפוס הזה.</p></div>
+   <div class="card"><h3>חשבון</h3><p>הרשמה והתחברות יתווספו לאחר חיבור שירות אימות מאובטח.</p></div>
+  </div></section>
+  <section class="view" id="admin"><h1 class="page-title">פאנל ניהול</h1><p class="muted">תצוגת ממשק בלבד. פעולות ניהול אמיתיות יופעלו רק לאחר הוספת שרת והרשאות מנהל מאובטחות.</p>
+   <div class="notice">🔒 אין כאן עדיין נתוני משתמשים אמיתיים, שליטה בשרת או גישה לשיחות. אין להכניס סיסמאות או מידע אישי לסביבת ההדגמה.</div>
+   <div class="grid"><div class="card"><h3>משתמשים מחוברים</h3><div class="gradient" style="font-size:32px;font-weight:800">—</div><p>יחובר למדדים מהשרת</p></div><div class="card"><h3>מצב השרת</h3><div style="color:#e7bf74;font-weight:700">לא מחובר</div><p>שרת המודל טרם הוגדר</p></div></div>
+   <h2 style="margin-top:28px">ניהול יכולות</h2><div class="admin-grid" id="featureSettings"></div>
+   <h2 style="margin-top:28px">הגדרות מותג והודעות</h2><div class="card"><label>שם המוצר<input class="field" value="HOD AI" id="brandName"></label><label>הודעה לכל המשתמשים<textarea class="field" rows="3" placeholder="כתבו הודעת עדכון..."></textarea></label><button class="primary" id="saveBrand">שמירת הגדרות מקומיות</button><p id="saveStatus" class="muted" aria-live="polite"></p></div>
+   <h2 style="margin-top:28px">פעולות מערכת</h2><div class="grid"><div class="card"><h3>מכסות שימוש</h3><p>ניהול מכסות יתווסף בצד השרת, לפי משתמש והרשאות.</p></div><div class="card"><h3>גרסאות ועדכונים</h3><p>הגרסה הנוכחית: אבטיפוס ראשוני 0.1.0</p></div><div class="card"><h3>גיבוי ושחזור</h3><p>יחובר לאחר הקמת מסד נתונים וגיבויים מאובטחים.</p></div><div class="card"><h3>ניהול משתמשים</h3><p>חסימה וניהול חשבונות דורשים מערכת אימות והרשאות.</p></div></div>
+  </section>
+ </div>
+ <footer class="footer">HOD AI · אבטיפוס ראשוני · נבנה בהדרגה</footer>
+</main></div>
+<script>
+const nav=[...document.querySelectorAll('[data-view]')],views=[...document.querySelectorAll('.view')],title=document.getElementById('topTitle');
+const titles={chat:"צ'אט חדש",history:"היסטוריית שיחות",settings:"הגדרות",admin:"פאנל ניהול"};
+function showView(id){views.forEach(v=>v.classList.toggle('active',v.id===id));nav.forEach(b=>b.classList.toggle('active',b.dataset.view===id));title.textContent=titles[id];document.getElementById('sidebar').classList.remove('open');if(id==='history')renderHistory()}
+nav.forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
+const messages=document.getElementById('messages'),welcome=document.getElementById('welcome'),prompt=document.getElementById('prompt');let history=[];
+function addMessage(text,who){const el=document.createElement('div');el.className='message '+who;el.textContent=text;messages.appendChild(el);return el}
+function send(text){text=text.trim();if(!text)return;welcome.style.display='none';addMessage(text,'user');history.push({q:text,a:'תודה על ההודעה! זהו ממשק הדגמה של HOD AI. כדי לקבל תשובות AI אמיתיות צריך לחבר שרת מודל, שירות API פנימי ומנגנוני אבטחה. כרגע שום הודעה לא נשלחת לשרת.'});addMessage(history[history.length-1].a,'assistant');prompt.value='';}
+document.getElementById('chatForm').addEventListener('submit',e=>{e.preventDefault();send(prompt.value)});
+document.querySelectorAll('[data-prompt]').forEach(b=>b.addEventListener('click',()=>send(b.dataset.prompt)));
+function renderHistory(){const box=document.getElementById('historyList');box.replaceChildren();if(!history.length){box.textContent='עדיין אין שיחות בסשן הזה.';box.className='muted';return}box.className='grid';history.slice().reverse().forEach(item=>{const c=document.createElement('div');c.className='card';const h=document.createElement('h3');h.textContent=item.q;c.append(h);const p=document.createElement('p');p.textContent=item.a;c.append(p);box.append(c)})}
+const features=['שיחות צ’אט','העלאת תמונות','יצירת תמונות','העלאת קבצים','חיפוש באינטרנט','הקראת תשובות','שיחה קולית','היסטוריית שיחות'];
+const fs=document.getElementById('featureSettings');features.forEach((name,i)=>{const label=document.createElement('label');label.className='setting';const span=document.createElement('span');span.textContent=name;const sw=document.createElement('input');sw.type='checkbox';sw.className='switch';sw.checked=i===0||i===7;sw.disabled=true;label.append(span,sw);fs.append(label)});
+document.getElementById('saveBrand').addEventListener('click',()=>{document.getElementById('saveStatus').textContent='השם עודכן בתצוגה המקומית בלבד. לא נשמר בשרת.';document.querySelector('.brand div:nth-child(2)').firstChild.textContent=document.getElementById('brandName').value});
+document.getElementById('attachBtn').addEventListener('click',()=>document.getElementById('fileInput').click());
+document.getElementById('fileInput').addEventListener('change',e=>{document.getElementById('fileLabel').textContent=e.target.files[0]?.name||''});
+</script>
+</body></html>
